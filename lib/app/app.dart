@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'theme/app_theme.dart';
 
 class TripMateApp extends StatelessWidget {
   const TripMateApp({super.key});
@@ -7,11 +8,10 @@ class TripMateApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        fontFamily: 'Inter' , 
-        useMaterial3: true ,
-      ),
-      home:  const Scaffold(),
+      theme: AppTheme.lightTheme,
+            home:  const Scaffold(),
+
     );
+    
   }
 }
