@@ -11,6 +11,7 @@ class TripMateApp extends StatelessWidget {
         fontFamily: 'Inter' , 
         useMaterial3: true ,
       ),
+      home:  const Scaffold(),
     );
   }
 }
