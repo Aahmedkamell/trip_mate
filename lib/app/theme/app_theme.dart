@@ -8,8 +8,10 @@ abstract class AppTheme {
     fontFamily: 'Inter',
     scaffoldBackgroundColor: AppColors.background,
 
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
+    colorScheme: ColorScheme.light(
+      primary: AppColors.primary,
+      secondary: AppColors.secondary, 
+      surface: AppColors.surface
     ),
 
     textTheme: const TextTheme(
