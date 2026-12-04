@@ -23,7 +23,7 @@ class SplashView extends StatelessWidget {
           ),
         ],
       ),
-      nextScreen: const Onboarding2View(),
+      nextScreen: const Onboarding1View(),
       splashIconSize: 300,
       backgroundColor: AppColors.primary,
     );

@@ -10,10 +10,13 @@ class OnboardingWidget extends StatelessWidget {
     required this.image,
     required this.text,
     required this.caption,
+    required this.onNext,
   });
   final String image;
   final String text;
   final String caption;
+  final VoidCallback onNext;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -48,8 +51,8 @@ class OnboardingWidget extends StatelessWidget {
                   color: AppColors.textSecondary,
                 ),
               ),
-              SizedBox(height: AppSpacing.xl),
-              NextButton(),
+              SizedBox(height: AppSpacing.lg),
+              NextButton(onPressed: onNext),
             ],
           ),
         ),

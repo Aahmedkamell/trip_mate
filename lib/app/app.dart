@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:trip_mate/app/routes/app_routes.dart';
+import 'package:trip_mate/features/home/views/home_view.dart';
+import 'package:trip_mate/features/onboarding/views/onboarding1_view.dart';
+import 'package:trip_mate/features/onboarding/views/onboarding2_view.dart';
+import 'package:trip_mate/features/onboarding/views/onboarding3_view.dart';
 import 'package:trip_mate/features/splash/views/splash_view.dart';
+
 import 'theme/app_theme.dart';
 
 class TripMateApp extends StatelessWidget {
@@ -10,7 +16,15 @@ class TripMateApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: SplashView(),
+
+      initialRoute: AppRoutes.splash,
+      routes: {
+        AppRoutes.splash: (context) => SplashView(),
+        AppRoutes.onboarding1: (context) => Onboarding1View(),
+        AppRoutes.onboarding2: (context) => Onboarding2View(),
+        AppRoutes.onboarding3: (context) => Onboarding3View(),
+        AppRoutes.home: (context) => HomeView(),
+      },
     );
   }
 }

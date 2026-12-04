@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trip_mate/app/routes/app_routes.dart';
 import 'package:trip_mate/features/onboarding/widgets/onboarding_widget.dart';
 
 class Onboarding3View extends StatelessWidget {
@@ -11,6 +12,7 @@ class Onboarding3View extends StatelessWidget {
       text: 'High-end leisure projects to choose from',
       caption:
           'The world\'s first-class modern leisure and entertainment method',
+      onNext: () => Navigator.pushNamed(context, AppRoutes.home),
     );
   }
 }
