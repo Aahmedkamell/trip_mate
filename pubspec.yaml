@@ -29,6 +29,7 @@ flutter:
 
   assets:
     - assets/lottie/
+    - assets/images/onboarding/
 
   fonts:
     - family: Inter
