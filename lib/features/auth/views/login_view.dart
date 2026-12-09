@@ -13,26 +13,36 @@ class LoginView extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(26.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Center(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
 
-            children: [
-              Text(
-                'Sign in',
-                style: AppTextStyles.display.copyWith(color: AppColors.primary),
+                children: [
+                  Text(
+                    'Sign in',
+                    style: AppTextStyles.display.copyWith(
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+
+                  CustomTextField(
+                    hint: ('Enter e-mail address'),
+                    prefixIcon: Icons.mail_sharp,
+                    textInputType: TextInputType.emailAddress,
+                  ),
+
+                  const SizedBox(height: AppSpacing.lg),
+                  CustomTextField(
+                    hint: ('Enter Password'),
+                    prefixIcon: Icons.key,
+                    obscureText: true,
+                  ),
+                ],
               ),
-              const SizedBox(height: AppSpacing.lg),
-
-              CustomTextField(
-                hint: ('Enter e-mail address'),
-                prefixIcon: Icons.mail_sharp,
-                textInputType: TextInputType.emailAddress,
-              ),
-
-              const SizedBox(height: AppSpacing.lg),
-              CustomTextField(hint: ('Enter Password'), prefixIcon: Icons.key),
-            ],
+            ),
           ),
         ),
       ),

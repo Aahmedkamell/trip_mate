@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trip_mate/app/theme/app_borders.dart';
 import 'package:trip_mate/app/theme/app_colors.dart';
 import 'package:trip_mate/app/theme/app_text_styles.dart';
 
@@ -8,13 +9,17 @@ class CustomTextField extends StatelessWidget {
     required this.hint,
     required this.prefixIcon,
     this.textInputType,
+    this.obscureText = false,
   });
   final String hint;
   final IconData prefixIcon;
   final TextInputType? textInputType;
+  final bool obscureText;
+
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      obscureText: obscureText,
       keyboardType: textInputType,
       decoration: InputDecoration(
         filled: true,
@@ -26,23 +31,13 @@ class CustomTextField extends StatelessWidget {
           color: AppColors.textSecondary,
         ),
 
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(36)),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(36),
-          borderSide: BorderSide(color: AppColors.disabled),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(36),
-          borderSide: BorderSide(color: AppColors.primary),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(36),
-          borderSide: BorderSide(color: Colors.red),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: Colors.red, width: 1.5),
-        ),
+        border: AppBorders.input(AppColors.disabled),
+
+        enabledBorder: AppBorders.input(AppColors.disabled),
+
+        focusedBorder: AppBorders.input(AppColors.primary),
+        errorBorder: AppBorders.input(Colors.red),
+        focusedErrorBorder: AppBorders.input(Colors.red, width: 1.5),
       ),
     );
   }
