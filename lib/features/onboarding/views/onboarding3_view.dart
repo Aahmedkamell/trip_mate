@@ -12,7 +12,7 @@ class Onboarding3View extends StatelessWidget {
       text: 'High-end leisure projects to choose from',
       caption:
           'The world\'s first-class modern leisure and entertainment method',
-      onNext: () => Navigator.pushNamed(context, AppRoutes.home),
+      onNext: () => Navigator.pushNamed(context, AppRoutes.login),
     );
   }
 }

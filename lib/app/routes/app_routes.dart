@@ -6,4 +6,5 @@ class AppRoutes {
   static const String onboarding3 = '/onboarding3';
 
   static const String home = '/home';
+  static const String login = '/login';
 }

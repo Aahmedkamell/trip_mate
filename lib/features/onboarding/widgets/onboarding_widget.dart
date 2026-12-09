@@ -23,7 +23,7 @@ class OnboardingWidget extends StatelessWidget {
       backgroundColor: AppColors.background,
       body: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(vertical: 24),
+          padding: const EdgeInsets.all(24.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -41,7 +41,7 @@ class OnboardingWidget extends StatelessWidget {
                   fontSize: 28,
                 ),
               ),
-              SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.lg),
 
               Text(
                 caption,
@@ -51,7 +51,7 @@ class OnboardingWidget extends StatelessWidget {
                   color: AppColors.textSecondary,
                 ),
               ),
-              SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.lg),
               NextButton(onPressed: onNext),
             ],
           ),
