@@ -9,18 +9,21 @@ class CustomTextField extends StatelessWidget {
     required this.hint,
     required this.prefixIcon,
     this.textInputType,
-    this.obscureText = false,
+    this.obscureText = false, 
+    this.validator,
   });
   final String hint;
   final IconData prefixIcon;
   final TextInputType? textInputType;
   final bool obscureText;
+  final String? Function(String?)? validator ;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       obscureText: obscureText,
       keyboardType: textInputType,
+      validator: validator,
       decoration: InputDecoration(
         filled: true,
         fillColor: AppColors.surface,
