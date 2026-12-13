@@ -29,7 +29,7 @@ class CustomTextField extends StatelessWidget {
         fillColor: AppColors.surface,
         prefixIcon: Icon(prefixIcon),
         prefixIconColor: AppColors.secondary,
-        hintText: hint,
+        hintText: hint ,
         hintStyle: AppTextStyles.caption.copyWith(
           color: AppColors.textSecondary,
         ),

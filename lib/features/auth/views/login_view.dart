@@ -6,6 +6,7 @@ import 'package:trip_mate/app/theme/app_spacing.dart';
 import 'package:trip_mate/app/theme/app_text_styles.dart';
 import 'package:trip_mate/core/widgets/custom_app_button.dart';
 import 'package:trip_mate/features/auth/widgets/custom_text_field.dart';
+import 'package:trip_mate/features/auth/widgets/google_sign_in_buttton.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -20,6 +21,10 @@ class _LoginViewState extends State<LoginView> {
     if (_formKey.currentState!.validate()) {
       Navigator.pushReplacementNamed(context, AppRoutes.home);
     }
+  }
+
+  void _onGoogleSignIn() {
+    // الـ logic هيتضاف بعدين
   }
 
   @override
@@ -59,10 +64,34 @@ class _LoginViewState extends State<LoginView> {
                       obscureText: true,
                       validator: Validators.password,
                     ),
-                    SizedBox(height: AppSpacing.xl),
+                    const SizedBox(height: AppSpacing.xl),
+
                     CustomAppButton(
                       text: 'Continue',
                       onPressed: _onLoginPressed,
+                    ),
+                    const SizedBox(height: AppSpacing.xl),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        children: [
+                          Expanded(child: Divider(color: Colors.grey.shade300)),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: Text(
+                              ' OR ',
+                              style: TextStyle(color: AppColors.textPrimary),
+                            ),
+                          ),
+                          Expanded(child: Divider(color: Colors.grey.shade300)),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+
+                    GoogleSignInButtton(
+                      text: 'Sign in with Google',
+                      onPressed: _onGoogleSignIn,
                     ),
                   ],
                 ),
