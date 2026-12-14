@@ -7,10 +7,11 @@ class Onboarding2View extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OnboardingWidget(image: 'assets/images/onboarding/onboarding2.png',
-     text: 'Customize your High-end travel',
+    return OnboardingWidget(
+      image: 'assets/images/onboarding/onboarding2.png',
+      text: 'Customize your High-end travel',
       caption: 'Countless high-end entertainment facilities',
-      onNext: () => Navigator.pushNamed(context, AppRoutes.onboarding3)
-      );
+      onNext: () => Navigator.pushNamed(context, AppRoutes.onboarding3),
+    );
   }
 }

@@ -64,7 +64,18 @@ class _LoginViewState extends State<LoginView> {
                       obscureText: true,
                       validator: Validators.password,
                     ),
-                    const SizedBox(height: AppSpacing.xl),
+                   /// const SizedBox(height: AppSpacing.sm),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: () => Navigator.pushNamed(
+                          context,
+                          AppRoutes.forgetPassword,
+                        ),
+                        child: Text('Forgot Password?'),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
 
                     CustomAppButton(
                       text: 'Continue',
@@ -92,6 +103,21 @@ class _LoginViewState extends State<LoginView> {
                     GoogleSignInButtton(
                       text: 'Sign in with Google',
                       onPressed: _onGoogleSignIn,
+                    ),
+                    SizedBox(height: AppSpacing.lg),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Don\'t have an account?',
+                          style: TextStyle(color: AppColors.primary),
+                        ),
+                        TextButton(
+                          onPressed: () =>
+                              Navigator.pushNamed(context, AppRoutes.signup),
+                          child: const Text('Sign up'),
+                        ),
+                      ],
                     ),
                   ],
                 ),

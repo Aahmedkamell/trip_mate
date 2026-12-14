@@ -9,14 +9,14 @@ class CustomTextField extends StatelessWidget {
     required this.hint,
     required this.prefixIcon,
     this.textInputType,
-    this.obscureText = false, 
+    this.obscureText = false,
     this.validator,
   });
   final String hint;
   final IconData prefixIcon;
   final TextInputType? textInputType;
   final bool obscureText;
-  final String? Function(String?)? validator ;
+  final String? Function(String?)? validator;
 
   @override
   Widget build(BuildContext context) {
@@ -29,10 +29,8 @@ class CustomTextField extends StatelessWidget {
         fillColor: AppColors.surface,
         prefixIcon: Icon(prefixIcon),
         prefixIconColor: AppColors.secondary,
-        hintText: hint ,
-        hintStyle: AppTextStyles.caption.copyWith(
-          color: AppColors.textSecondary,
-        ),
+        hintText: hint,
+        hintStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
 
         border: AppBorders.input(AppColors.disabled),
 
