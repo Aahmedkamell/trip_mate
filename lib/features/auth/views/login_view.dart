@@ -5,8 +5,10 @@ import 'package:trip_mate/app/theme/app_colors.dart';
 import 'package:trip_mate/app/theme/app_spacing.dart';
 import 'package:trip_mate/app/theme/app_text_styles.dart';
 import 'package:trip_mate/core/widgets/custom_app_button.dart';
+import 'package:trip_mate/features/auth/views/auth_footer.dart';
 import 'package:trip_mate/features/auth/widgets/custom_text_field.dart';
 import 'package:trip_mate/features/auth/widgets/google_sign_in_buttton.dart';
+import 'package:trip_mate/features/auth/widgets/or_divider.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -60,11 +62,12 @@ class _LoginViewState extends State<LoginView> {
                     const SizedBox(height: AppSpacing.lg),
                     CustomTextField(
                       hint: 'Enter Password',
-                      prefixIcon: Icons.key,
+                      prefixIcon: Icons.lock,
                       obscureText: true,
                       validator: Validators.password,
                     ),
-                   /// const SizedBox(height: AppSpacing.sm),
+
+                    /// const SizedBox(height: AppSpacing.sm),
                     Align(
                       alignment: Alignment.centerRight,
                       child: TextButton(
@@ -82,22 +85,7 @@ class _LoginViewState extends State<LoginView> {
                       onPressed: _onLoginPressed,
                     ),
                     const SizedBox(height: AppSpacing.xl),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        children: [
-                          Expanded(child: Divider(color: Colors.grey.shade300)),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8),
-                            child: Text(
-                              ' OR ',
-                              style: TextStyle(color: AppColors.textPrimary),
-                            ),
-                          ),
-                          Expanded(child: Divider(color: Colors.grey.shade300)),
-                        ],
-                      ),
-                    ),
+                    OrDivider(),
                     const SizedBox(height: AppSpacing.lg),
 
                     GoogleSignInButtton(
@@ -105,19 +93,11 @@ class _LoginViewState extends State<LoginView> {
                       onPressed: _onGoogleSignIn,
                     ),
                     SizedBox(height: AppSpacing.lg),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Don\'t have an account?',
-                          style: TextStyle(color: AppColors.primary),
-                        ),
-                        TextButton(
-                          onPressed: () =>
-                              Navigator.pushNamed(context, AppRoutes.signup),
-                          child: const Text('Sign up'),
-                        ),
-                      ],
+                    AuthFooter(
+                      text: 'Don\'t have an account?',
+                      onPressed: () =>
+                       Navigator.pushNamed(context, AppRoutes.signup),
+                      actionText: 'Sign up',
                     ),
                   ],
                 ),
