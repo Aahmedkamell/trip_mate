@@ -5,7 +5,7 @@ import 'package:trip_mate/app/theme/app_colors.dart';
 import 'package:trip_mate/app/theme/app_spacing.dart';
 import 'package:trip_mate/app/theme/app_text_styles.dart';
 import 'package:trip_mate/core/widgets/custom_app_button.dart';
-import 'package:trip_mate/features/auth/views/auth_footer.dart';
+import 'package:trip_mate/features/auth/widgets/auth_footer.dart';
 import 'package:trip_mate/features/auth/widgets/custom_text_field.dart';
 import 'package:trip_mate/features/auth/widgets/google_sign_in_buttton.dart';
 import 'package:trip_mate/features/auth/widgets/or_divider.dart';
@@ -66,32 +66,36 @@ class _SignUpViewState extends State<SignUpView> {
 
                   CustomTextField(
                     hint: 'Full Name',
-                    prefixIcon: Icons.person_2,
+                    prefixIcon: Icons.person_2_outlined,
                     textInputType: TextInputType.name,
                     validator: Validators.name,
+                    textInputAction: TextInputAction.next,
                   ),
                   const SizedBox(height: AppSpacing.md),
                   CustomTextField(
                     hint: 'Email',
-                    prefixIcon: Icons.mail_sharp,
+                    prefixIcon: Icons.mail_outlined,
                     textInputType: TextInputType.emailAddress,
                     validator: Validators.email,
+                    textInputAction: TextInputAction.next,
                   ),
                   const SizedBox(height: AppSpacing.md),
                   CustomTextField(
                     hint: 'Password',
-                    prefixIcon: Icons.lock,
+                    prefixIcon: Icons.lock_outlined,
                     textInputType: TextInputType.visiblePassword,
                     validator: Validators.password,
                     obscureText: true,
                     controller: _passwordController,
+                    textInputAction: TextInputAction.next,
                   ),
                   const SizedBox(height: AppSpacing.md),
                   CustomTextField(
                     hint: 'Confirm Password',
-                    prefixIcon: Icons.verified_user,
+                    prefixIcon: Icons.verified_user_outlined,
                     textInputType: TextInputType.visiblePassword,
                     obscureText: true,
+                    textInputAction: TextInputAction.done,
                     validator: (value) => Validators.confirmPassword(
                       value,
                       _passwordController.text,
@@ -100,7 +104,7 @@ class _SignUpViewState extends State<SignUpView> {
                   const SizedBox(height: AppSpacing.lg),
                   CustomAppButton(text: 'Sign up', onPressed: _onSignupPressed),
                   const SizedBox(height: AppSpacing.xl),
-                  OrDivider(),
+                  const OrDivider(),
                   const SizedBox(height: AppSpacing.lg),
                   GoogleSignInButtton(
                     text: 'Sign up with Google',

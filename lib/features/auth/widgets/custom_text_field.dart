@@ -11,7 +11,7 @@ class CustomTextField extends StatelessWidget {
     this.textInputType,
     this.obscureText = false,
     this.validator,
-    this.controller,
+    this.controller, this.textInputAction,
   });
   final String hint;
   final IconData prefixIcon;
@@ -19,6 +19,7 @@ class CustomTextField extends StatelessWidget {
   final bool obscureText;
   final String? Function(String?)? validator;
   final TextEditingController? controller;
+  final TextInputAction? textInputAction;
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +28,7 @@ class CustomTextField extends StatelessWidget {
       obscureText: obscureText,
       keyboardType: textInputType,
       validator: validator,
+      textInputAction: textInputAction ,
       decoration: InputDecoration(
         filled: true,
         fillColor: AppColors.surface,

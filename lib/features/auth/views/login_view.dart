@@ -5,7 +5,7 @@ import 'package:trip_mate/app/theme/app_colors.dart';
 import 'package:trip_mate/app/theme/app_spacing.dart';
 import 'package:trip_mate/app/theme/app_text_styles.dart';
 import 'package:trip_mate/core/widgets/custom_app_button.dart';
-import 'package:trip_mate/features/auth/views/auth_footer.dart';
+import 'package:trip_mate/features/auth/widgets/auth_footer.dart';
 import 'package:trip_mate/features/auth/widgets/custom_text_field.dart';
 import 'package:trip_mate/features/auth/widgets/google_sign_in_buttton.dart';
 import 'package:trip_mate/features/auth/widgets/or_divider.dart';
@@ -54,17 +54,19 @@ class _LoginViewState extends State<LoginView> {
 
                     CustomTextField(
                       hint: 'Enter e-mail address',
-                      prefixIcon: Icons.mail_sharp,
+                      prefixIcon: Icons.mail_outlined,
                       textInputType: TextInputType.emailAddress,
                       validator: Validators.email,
+                      textInputAction: TextInputAction.next,
                     ),
 
                     const SizedBox(height: AppSpacing.lg),
                     CustomTextField(
                       hint: 'Enter Password',
-                      prefixIcon: Icons.lock,
+                      prefixIcon: Icons.lock_outline,
                       obscureText: true,
                       validator: Validators.password,
+                      textInputAction: TextInputAction.done,
                     ),
 
                     /// const SizedBox(height: AppSpacing.sm),
@@ -85,7 +87,7 @@ class _LoginViewState extends State<LoginView> {
                       onPressed: _onLoginPressed,
                     ),
                     const SizedBox(height: AppSpacing.xl),
-                    OrDivider(),
+                    const OrDivider(),
                     const SizedBox(height: AppSpacing.lg),
 
                     GoogleSignInButtton(
@@ -96,7 +98,7 @@ class _LoginViewState extends State<LoginView> {
                     AuthFooter(
                       text: 'Don\'t have an account?',
                       onPressed: () =>
-                       Navigator.pushNamed(context, AppRoutes.signup),
+                          Navigator.pushNamed(context, AppRoutes.signup),
                       actionText: 'Sign up',
                     ),
                   ],
