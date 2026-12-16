@@ -67,6 +67,7 @@ class _LoginViewState extends State<LoginView> {
                       obscureText: true,
                       validator: Validators.password,
                       textInputAction: TextInputAction.done,
+                      
                     ),
 
                     /// const SizedBox(height: AppSpacing.sm),

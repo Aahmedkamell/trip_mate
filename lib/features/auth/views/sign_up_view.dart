@@ -70,6 +70,7 @@ class _SignUpViewState extends State<SignUpView> {
                     textInputType: TextInputType.name,
                     validator: Validators.name,
                     textInputAction: TextInputAction.next,
+                    textCapitalization: TextCapitalization.words,
                   ),
                   const SizedBox(height: AppSpacing.md),
                   CustomTextField(
